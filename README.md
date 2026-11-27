@@ -46,16 +46,18 @@ Hemos elegido FullCalendar porque permite visualizar y organizar las tareas en u
 - `next()`: avanza a la semana siguiente.
 - `getEvents()`: obtiene los eventos del calendario.
 - `addEvent()`: añade una tarea como evento.
-- `removeAllEvents()`: elimina los eventos mostrados para actualizar el calendario.
+- `removeAllEvents()`: elimina los eventos del calendario.
 - `gotoDate()`: permite navegar hasta una fecha concreta.
 - `updateSize()`: actualiza el tamaño del calendario.
 - `eventReceive`: gestiona las tareas que se arrastran al calendario.
 - `eventDrop`: gestiona las tareas que se mueven a otro día.
-- `eventClick`: gestiona la interacción al hacer clic en una tarea del calendario.
+- `eventClick`: permite interactuar con una tarea al hacer clic sobre ella.
 
 ### ¿Cómo se integra en la aplicación?
-La planificación semanal utiliza las mismas tareas creadas en el Kanban. El usuario puede arrastrar una tarea programada desde la lista de planificación hasta el calendario y colocarla en el día que corresponda. También puede moverla a otro día y consultar la carga de trabajo de cada jornada.
+La planificación semanal utiliza las mismas tareas creadas en el Kanban. El usuario puede arrastrar una tarea desde la lista de planificación hasta el calendario, colocarla en el día que corresponda y moverla a otro día cuando sea necesario.
 
-Además, la aplicación calcula y muestra el número total de horas de trabajo programadas para cada día. Esto permite al usuario visualizar cuánto trabajo tiene, distribuir mejor sus tareas y evitar sobrecargar algunos días.
+Además, la aplicación calcula y muestra el número total de horas de trabajo programadas para cada día. Esto permite visualizar la carga de trabajo diaria, distribuir mejor las tareas y evitar sobrecargar algunos días.
 
-El botón «Vaciar planificación» permite quitar todas las tareas del calendario y devolverlas a la lista de planificación. Esta acción conserva los horarios, la duración, los colores y las demás propiedades de las tareas.
+Al hacer clic en una tarea del calendario, el usuario también puede devolverla individualmente a la lista de planificación mediante la opción correspondiente. Por otro lado, el botón «Vaciar planificación» permite devolver todas las tareas programadas a la lista.
+
+Los cambios se guardan en los datos de las tareas y en `localStorage`, por lo que la planificación se mantiene al volver a abrir la aplicación.

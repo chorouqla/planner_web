@@ -1,9 +1,7 @@
-/* WEEKLY PLANNER — FullCalendar + the existing Board Manager task data */
 
 let weeklyCalendar = null;
 let plannerDraggable = null;
 
-// Keep older tasks that were already visible in the calendar marked as planned.
 state.forEach(task => {
   if (task.startAt && task.endAt && !Object.prototype.hasOwnProperty.call(task, 'plannerDate')) {
     task.plannerDate = localDateKey(new Date(task.startAt));
@@ -222,7 +220,6 @@ function moveTaskToCalendarDay(task, targetDate) {
   task.endAt = newEnd.getTime();
   task.plannerDate = localDateKey(newStart);
 
-  // Moving a task to a new date gives it a fresh scheduled run.
   // Keep its duration and other properties, but clear the previous timer result.
   task.scheduleFinished = false;
   task.scheduleStarted = false;
@@ -338,12 +335,11 @@ function initWeeklyPlanner() {
       info.event.setProp('textColor', getReadableTextColor(task.color));
       refreshPlannerCalendar();
     },
+    //dragging
     eventClick: function (info) {
       const task = getTaskById(info.event.extendedProps.taskId || info.event.id);
       if (!task) return;
 
-      // Dragging moves tasks within the visible week. This lets users move one
-      // to any future week as well, without putting planned tasks back in the tray.
       const currentDate = localDateKey(info.event.start);
       const requestedDate = window.prompt(
         `Mover “${task.title}” a otra fecha.\nEscribe una fecha (AAAA-MM-DD).\nDeja el campo vacío para devolver la tarea a la lista de la izquierda sin borrar sus propiedades.`,

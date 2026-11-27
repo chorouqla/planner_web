@@ -413,7 +413,7 @@ function updateTaskScheduleDisplay(card, task) {
 }
 
 function sendNotification(title, message, type = 'info') {
-  // In-app notifications work even when browser notifications are blocked.
+
   let container = document.getElementById('notification-container');
 
   if (!container) {
@@ -449,7 +449,7 @@ function sendNotification(title, message, type = 'info') {
   container.appendChild(notice);
   window.setTimeout(() => notice.remove(), 6500);
 
-  // Browser notification is an optional extra, never required for the in-app alert.
+
   if ('Notification' in window && Notification.permission === 'granted') {
     try { new Notification(title, { body: message }); }
     catch (error) { console.warn('Browser notification unavailable:', error); }
