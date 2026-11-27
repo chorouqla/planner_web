@@ -1,5 +1,5 @@
 # Nuevas funcionalidades del proyecto
-
+enlace del pages : https://chorouqla.github.io/planner_web/
 ## 1. Temporizador de tareas — EasyTimer.js
 
 ### ¿Por qué lo hemos elegido?
