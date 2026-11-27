@@ -686,135 +686,339 @@ function updateTaskCount() {
 }
 
 
-// DRIVER.JS - GUIDED TOUR
+// DRIVER.JS
 
 function setupGuidedTour() {
 
   const driver = window.driver.js.driver;
 
-  const boardTour = driver({
+  const commonOptions = {
     showProgress: true,
     animate: true,
     smoothScroll: true,
     overlayOpacity: 0.65,
-
     nextBtnText: 'Siguiente',
     prevBtnText: 'Anterior',
     doneBtnText: 'Finalizar',
+    progressText: '{{current}} de {{total}}'
+  };
+
+  // Create and start a Driver.js tour
+  function startTour(steps) {
+    const tour = driver({
+      ...commonOptions,
+      steps: steps
+    });
+
+    tour.drive();
+  }
+
+  // Find an existing task that is not completed
+  function getAvailableTask() {
+    return document.querySelector('.task-card:not(.completed)');
+  }
 
 
-    steps: [
+  // 1. TIMER TOUR
+  function timerTour() {
 
+    const task = getAvailableTask();
+
+    if (!task) {
+      startTour([
+        {
+          element: '#new-task-form',
+          popover: {
+            title: 'Primero, crea una tarea',
+            description: 'Para aprender a utilizar el temporizador, necesitas tener una tarea. Créala y vuelve a seleccionar esta ayuda.'
+          }
+        }
+      ]);
+      return;
+    }
+
+    const scheduleButton = task.querySelector('.btn-schedule');
+    const scheduleInfo = task.querySelector('.schedule-info');
+    const modal = document.querySelector('#schedule-modal');
+    const tour = driver({
+      ...commonOptions,
+
+      steps: [
+        {
+          element: scheduleButton,
+          popover: {
+            title: '1. Programar una tarea',
+            description: 'Pulsa Programar para establecer cuándo quieres empezar y terminar una tarea.'
+          },
+          onNextClick: () => {
+            scheduleButton.click();
+            tour.moveNext();
+          }
+        },
+        {
+          element: modal,
+          popover: {
+            title: '2. Elegir fechas y horas',
+            description: 'Selecciona la fecha y hora de inicio y la fecha y hora de finalización. Puedes programar tareas que duren varios días.'
+          },
+          onNextClick: () => {
+            document.querySelector('#cancel-schedule').click();
+            tour.moveNext();
+          }
+        },
+        {
+          element: scheduleInfo,
+          popover: {
+            title: '3. Consultar el temporizador',
+            description: 'Aquí puedes consultar cuándo empieza la tarea, ver la cuenta atrás mientras está activa y comprobar cuándo termina.'
+          }
+        },
+        {
+          element: '#notification-container',
+          popover: {
+            title: '4. Notificaciones',
+            description: 'La aplicación muestra avisos cuando empieza y termina el tiempo programado. También puede mostrar notificaciones del navegador si has dado permiso.'
+          },
+          disableActiveInteraction: true
+        }
+      ]
+    });
+
+    tour.drive();
+  }
+
+
+  // 2. COLOURS AND LABELS TOUR
+  function colorsTour() {
+
+    const task = getAvailableTask();
+
+    if (!task) {
+      startTour([
+        {
+          element: '#new-task-form',
+          popover: {
+            title: 'Primero, crea una tarea',
+            description: 'Crea una tarea para aprender a personalizar sus colores y etiquetas. Después, vuelve a seleccionar esta ayuda.'
+          }
+        }
+      ]);
+      return;
+    }
+
+    startTour([
+      {
+        element: task.querySelector('.task-color-input'),
+        popover: {
+          title: '1. Elegir un color',
+          description: 'Abre el selector y escoge un color para identificar visualmente esta tarea.'
+        }
+      },
+      {
+        element: task.querySelector('.task-color-name'),
+        popover: {
+          title: '2. Añadir una etiqueta',
+          description: 'Escribe el significado del color, por ejemplo: Matemáticas, Inglés, Personal o Urgente.'
+        }
+      },
+      {
+        element: task,
+        popover: {
+          title: '3. Organizar tus tareas',
+          description: 'Utiliza los colores y las etiquetas para reconocer rápidamente las asignaturas, categorías y tareas que necesitan más atención.'
+        }
+      }
+    ]);
+  }
+
+
+  // 3. WEEKLY PLANNER TOUR
+  function plannerTour() {
+
+    const plannerLink = document.querySelector(
+      '.nav-link[data-view="planner"]'
+    );
+
+    const openPlanner = () => {
+      plannerLink.click();
+    };
+
+    const tour = driver({
+      ...commonOptions,
+
+      steps: [
+        {
+          element: plannerLink,
+          popover: {
+            title: '1. Abrir la planificación semanal',
+            description: 'Entra aquí para organizar tus tareas en el calendario.'
+          },
+          onNextClick: () => {
+            openPlanner();
+            tour.moveNext();
+          }
+        },
+        {
+          element: '#planner-task-list',
+          popover: {
+            title: '2. Tu lista de tareas',
+            description: 'Aquí aparecen las tareas que todavía no has colocado en el calendario. Solo puedes arrastrar las que ya tienen un horario programado.'
+          }
+        },
+        {
+          element: '#weekly-calendar',
+          popover: {
+            title: '3. Organizar la semana',
+            description: 'Arrastra una tarea desde la lista hasta el día que quieras. También puedes moverla a otro día para cambiar su planificación.'
+          }
+        },
+        {
+          element: '.planner-day-load',
+          popover: {
+            title: '4. Consultar las horas de trabajo',
+            description: 'Cada día muestra el total de horas de trabajo programadas. Así puedes comprobar tu carga diaria y distribuir mejor tus tareas.'
+          }
+        },
+        {
+          element: document.querySelector('.fc-event') || '#weekly-calendar',
+          popover: {
+            title: '5. Devolver una tarea individual',
+            description: 'Haz clic en una tarea del calendario. Aparecerá una ventana para cambiar su fecha. Si dejas el campo vacío, volverá a la lista de la izquierda conservando sus propiedades.'
+          }
+        },
+        {
+          element: '#clear-planner',
+          popover: {
+            title: '6. Vaciar toda la planificación',
+            description: 'Este botón devuelve todas las tareas planificadas a la lista de la izquierda. Sus horarios, colores y demás propiedades se conservan.'
+          }
+        }
+      ]
+    });
+
+    tour.drive();
+  }
+
+
+  // 4. GENERAL TOUR
+  function generalTour() {
+
+    startTour([
       {
         element: '#new-task-form',
         popover: {
-          title: '1. Crear tu primera tarea',
-          description: 'Escribe un título y una descripción. Selecciona Por hacer y pulsa Añadir tarea para continuar.'
+          title: '1. Crear tareas',
+          description: 'Escribe un título y una descripción para añadir nuevas tareas.'
         }
       },
-
-      {
-        element: '#todo-list .task-card:last-child .task-color-input',
-        popover: {
-          title: '2. Elegir un color',
-          description: 'Haz clic aquí y selecciona un color para identificar tu tarea. ¡Personalízala!'
-        }
-      },
-
-      {
-        element: '#todo-list .task-card:last-child .task-color-name',
-        popover: {
-          title: '3. Añadir una etiqueta',
-          description: 'Puedes poner un nombre al color, como Personal, Urgente o Estudios. Es opcional.'
-        }
-      },
-
-      {
-        element: '#todo-list .task-card:last-child .btn-schedule',
-        popover: {
-          title: '4. Programar tu tarea',
-          description: 'Pulsa Programar para establecer cuándo quieres empezar y terminar.'
-        }
-      },
-
-      {
-        element: '#schedule-modal',
-        popover: {
-          title: '5. Configurar el horario',
-          description: 'Selecciona la fecha y la hora de inicio y de finalización.'
-        }
-      },
-
-      {
-        element: '#schedule-form button[type="submit"]',
-        popover: {
-          title: '6. Guardar la programación',
-          description: 'Pulsa Guardar programación para guardar el horario de tu tarea.'
-        }
-      },
-
       {
         element: '#board',
         popover: {
-          title: '7. Tu tablero',
-          description: 'Aquí puedes organizar tus tareas en Por hacer, En proceso y Completado.'
+          title: '2. Organizar el tablero',
+          description: 'Mueve tus tareas entre Por hacer, En proceso y Completado.'
         }
       },
-
+      {
+        element: '.task-card',
+        popover: {
+          title: '3. Personalizar y programar',
+          description: 'Cada tarjeta permite personalizar colores y etiquetas, programar horarios y gestionar la tarea.'
+        }
+      },
       {
         element: '.nav-link[data-view="planner"]',
         popover: {
-          title: '8. Abrir el planificador semanal',
-          description: 'Ahora vamos a organizar la tarea que acabas de crear. Haz clic aquí para entrar.'
-        },
-        onNextClick: (element, step, options) => {
-          document.querySelector('.nav-link[data-view="planner"]').click();
-          options.driver.moveNext();
-        }
-      },
-
-      {
-        element: '#planner-view',
-        popover: {
-          title: '9. Organizar tu semana',
-          description: 'A la izquierda aparecen las tareas que todavía no has colocado. A la derecha tienes los días de tu semana. Arrastra la tarea que acabas de crear hasta el día que quieras.'
-        }
-      },
-
-      {
-        element: '.fc-nextWeek-button',
-        popover: {
-          title: '10. Planificar semanas futuras',
-          description: 'Puedes avanzar a otras semanas y organizar tus tareas con antelación.',
-        },
-        skipMissingElement: true
-      },
-
-      {
-        element: '#clear-planner',
-        popover: {
-          title: '11. Vaciar planificación',
-          description: 'Puedes devolver todas las tareas a la lista de la izquierda sin borrar sus propiedades.'
-        }
-      },
-
-      {
-        element: '#start-tour',
-        popover: {
-          title: '¡Ya conoces Planner!',
-          description: 'Crea tus tareas, personalízalas, programa tus horarios y organiza tu semana. ¡Ya puedes empezar!'
+          title: '4. Planificar tu semana',
+          description: 'Accede al calendario semanal para organizar tus horarios y consultar tu carga de trabajo.'
         }
       }
+    ]);
+  }
 
-    ]
 
-  });
+  // CREATE THE HELP SELECTION MENU
+  const helpMenu = document.createElement('dialog');
 
+  helpMenu.id = 'help-menu';
+  helpMenu.className = 'help-menu';
+
+  helpMenu.innerHTML = `
+    <div class="help-menu-content">
+
+      <button type="button" class="help-close" aria-label="Cerrar">
+        &times;
+      </button>
+
+      <h2>¿Qué quieres aprender?</h2>
+
+      <p>Selecciona una funcionalidad y te guiaremos paso a paso.</p>
+
+      <button class="help-option" data-tour="timer">
+        <span>⏱</span>
+        <span>
+          <strong>Temporizador</strong>
+          <small>Programar tareas y consultar la cuenta atrás.</small>
+        </span>
+      </button>
+
+      <button class="help-option" data-tour="colors">
+        <span>🎨</span>
+        <span>
+          <strong>Colores y etiquetas</strong>
+          <small>Personalizar y clasificar tus tareas.</small>
+        </span>
+      </button>
+
+      <button class="help-option" data-tour="planner">
+        <span>📅</span>
+        <span>
+          <strong>Planificación semanal</strong>
+          <small>Organizar días, horas y tareas.</small>
+        </span>
+      </button>
+
+      <button class="help-option" data-tour="general">
+        <span>✦</span>
+        <span>
+          <strong>Recorrido general</strong>
+          <small>Conocer las partes principales de la aplicación.</small>
+        </span>
+      </button>
+
+    </div>
+  `;
+
+  document.body.appendChild(helpMenu);
+
+  // Open the menu when the user clicks Ayuda
   document.getElementById('start-tour').addEventListener('click', () => {
-    boardTour.drive();
+    helpMenu.showModal();
   });
+
+  // Close the menu
+  helpMenu.querySelector('.help-close').addEventListener('click', () => {
+    helpMenu.close();
+  });
+
+  // Start the selected tutorial
+  helpMenu.querySelectorAll('[data-tour]').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      const selectedTour = button.dataset.tour;
+
+      helpMenu.close();
+
+      if (selectedTour === 'timer') timerTour();
+      if (selectedTour === 'colors') colorsTour();
+      if (selectedTour === 'planner') plannerTour();
+      if (selectedTour === 'general') generalTour();
+
+    });
+
+  });
+
 }
 
-// Initialize the guided tour
+// Initialize the help menu
 setupGuidedTour();
-

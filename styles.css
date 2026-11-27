@@ -681,3 +681,93 @@ button.btn-primary:hover { background:linear-gradient(110deg,#9488ff,#70a0ff); }
 #weekly-calendar .fc-toolbar-chunk { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
 #weekly-calendar .fc-nextWeek-button { background:#7568e9; border-color:#7568e9; color:#fff; }
 #weekly-calendar .fc-nextWeek-button:hover { background:#6255d5; border-color:#6255d5; }
+/* DRIVER.JS HELP MENU */
+
+.help-menu {
+  width: min(440px, calc(100% - 32px));
+  border: none;
+  border-radius: 18px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  overflow: visible;
+}
+
+.help-menu::backdrop {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.help-menu-content {
+  position: relative;
+  padding: 30px;
+  border-radius: 18px;
+  background: white;
+  color: #25243a;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.help-menu-content h2 {
+  margin: 0 35px 8px 0;
+  font-size: 1.5rem;
+}
+
+.help-menu-content>p {
+  color: #77758a;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.help-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #77758a;
+}
+
+.help-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-top: 10px;
+  text-align: left;
+  border: 1px solid #e8e7ef;
+  border-radius: 12px;
+  background: #faf9fd;
+  color: #25243a;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.help-option:hover {
+  background: #f0edff;
+  border-color: #9b8cff;
+  transform: translateY(-2px);
+}
+
+.help-option>span:first-child {
+  font-size: 1.5rem;
+}
+
+.help-option strong,
+.help-option small {
+  display: block;
+}
+
+.help-option small {
+  margin-top: 4px;
+  color: #77758a;
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .help-menu-content {
+    padding: 24px 18px;
+  }
+}
