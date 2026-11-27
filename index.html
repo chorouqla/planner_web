@@ -21,7 +21,7 @@
       <nav class="sidebar-nav" aria-label="Navegación principal">
         <a class="nav-link active" href="#board" data-view="board"><span>▦</span> Mi tablero</a>
         <a class="nav-link" href="#planner" data-view="planner"><span>▤</span> Planificador</a>
-        </nav>
+      </nav>
       <div class="sidebar-note">
         <span class="note-dot"></span>
         <strong>Un paso a la vez.</strong>
@@ -30,88 +30,95 @@
       <div class="sidebar-footer">DAW · TASK WORKSPACE</div>
     </aside>
     <div class="workspace">
-  <header>
-    <h1>Planner</h1>
-    <!-- MÒDUL 5: Custom Element amb Shadow DOM -->
-    <div class="header-actions">
-      <div class="header-counter"><span class="counter-label">TAREAS EN EL TABLERO</span><task-badge id="global-badge" count="0"></task-badge></div>
-      <button type="button" id="start-tour" class="tour-help-btn">
-        ? Ayuda
-      </button>
-    </div>
-  </header>
-
-  <div class="form-container">
-    <form id="new-task-form" class="form-group">
-      <input type="text" id="task-title-input" placeholder="Títol de la tasca..." required>
-      <input type="text" id="task-desc-input" placeholder="Descripció..." required>
-      <select id="task-status-select">
-        <option value="todo">Per fer</option>
-        <option value="in-progress">En procés</option>
-        <option value="done">Completat</option>
-      </select>
-      <button type="submit" class="btn-primary">Afegir Tasca</button>
-    </form>
-  </div>
-
-  <main class="board" id="board">
-    <!-- Columna 1 -->
-    <section class="column" data-status="todo">
-      <div class="column-header">
-        <h2>📋 Per fer</h2>
-        <span class="toggle-icon">▼</span>
-      </div>
-      <div class="column-content" id="todo-list"></div>
-    </section>
-
-    <!-- Columna 2 -->
-    <section class="column" data-status="in-progress">
-      <div class="column-header">
-        <h2>⚙️ En procés</h2>
-        <span class="toggle-icon">▼</span>
-      </div>
-      <div class="column-content" id="in-progress-list"></div>
-    </section>
-
-    <!-- Columna 3 -->
-    <section class="column" data-status="done">
-      <div class="column-header">
-        <h2>✅ Completat</h2>
-        <span class="toggle-icon">▼</span>
-      </div>
-      <div class="column-content" id="done-list"></div>
-    </section>
-  </main>
-
-  <section id="planner-view" class="planner-view hidden" aria-label="Planificador semanal">
-    <div class="planner-heading">
-      <div>
-        <span class="eyebrow">PLANIFICACIÓN SEMANAL</span>
-        <h2>Tu semana, bajo control.</h2>
-        <p>Arrastra tus tareas al día que prefieras. Conservaremos sus horas y su duración.</p>
-      </div>
-      <button type="button" id="clear-planner" class="clear-planner-btn">↺ Vaciar planificación</button>
-    </div>
-    <div class="planner-layout">
-      <aside class="planner-task-panel">
-        <div class="planner-panel-heading">
-          <div><span class="eyebrow">TU LISTA</span><h3>Tareas para planificar</h3></div>
-          <span id="planner-task-count" class="planner-count">0</span>
+      <header>
+        <h1>Planner</h1>
+        <!-- MÒDUL 5: Custom Element amb Shadow DOM -->
+        <div class="header-actions">
+          <div class="header-counter"><span class="counter-label"></span><task-badge id="global-badge"
+              count="0"></task-badge></div>
+          <button type="button" id="start-tour" class="tour-help-btn">
+            ? Ayuda
+          </button>
         </div>
-        <p class="planner-hint">Aquí solo aparecen las tareas que aún no has colocado. Arrástralas al calendario; cuando estén planificadas desaparecerán de esta lista.</p>
-        <div id="planner-task-list" class="planner-task-list"></div>
-        <div class="planner-legend"><span class="legend-dot"></span> Las tareas conservan su color y duración.</div>
-      </aside>
-      <div class="planner-calendar-panel">
-        <div class="planner-calendar-top">
-          <div><span class="eyebrow">CALENDARIO</span><h3>Vista semanal</h3></div>
-          <span class="planner-timezone">HORARIO LOCAL · ARRASTRA PARA MOVER</span>
-        </div>
-        <div id="weekly-calendar"></div>
-        <p class="planner-hint planner-calendar-hint">Para mover una tarea dentro de la semana, arrástrala a otro día. Para enviarla a otra semana, haz clic en ella e indica la nueva fecha (AAAA-MM-DD).</p>
+      </header>
+
+      <div class="form-container">
+        <form id="new-task-form" class="form-group">
+          <input type="text" id="task-title-input" placeholder="Títol de la tasca..." required>
+          <input type="text" id="task-desc-input" placeholder="Descripció..." required>
+          <select id="task-status-select">
+            <option value="todo">Per fer</option>
+            <option value="in-progress">En procés</option>
+            <option value="done">Completat</option>
+          </select>
+          <button type="submit" class="btn-primary">Afegir Tasca</button>
+        </form>
       </div>
-    </div>
-  </section>
+
+      <main class="board" id="board">
+        <!-- Columna 1 -->
+        <section class="column" data-status="todo">
+          <div class="column-header">
+            <h2>📋 Per fer</h2>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="column-content" id="todo-list"></div>
+        </section>
+
+        <!-- Columna 2 -->
+        <section class="column" data-status="in-progress">
+          <div class="column-header">
+            <h2>⚙️ En procés</h2>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="column-content" id="in-progress-list"></div>
+        </section>
+
+        <!-- Columna 3 -->
+        <section class="column" data-status="done">
+          <div class="column-header">
+            <h2>✅ Completat</h2>
+            <span class="toggle-icon">▼</span>
+          </div>
+          <div class="column-content" id="done-list"></div>
+        </section>
+      </main>
+
+      <section id="planner-view" class="planner-view hidden" aria-label="Planificador semanal">
+        <div class="planner-heading">
+          <div>
+            <span class="eyebrow">PLANIFICACIÓN SEMANAL</span>
+            <h2>Tu semana, bajo control.</h2>
+            <p>Arrastra tus tareas al día que prefieras. Conservaremos sus horas y su duración.</p>
+          </div>
+          <button type="button" id="clear-planner" class="clear-planner-btn">↺ Vaciar planificación</button>
+        </div>
+        <div class="planner-layout">
+          <aside class="planner-task-panel">
+            <div class="planner-panel-heading">
+              <div><span class="eyebrow">TU LISTA</span>
+                <h3>Tareas para planificar</h3>
+              </div>
+              <span id="planner-task-count" class="planner-count">0</span>
+            </div>
+            <p class="planner-hint">Aquí solo aparecen las tareas que aún no has colocado. Arrástralas al calendario;
+              cuando estén planificadas desaparecerán de esta lista.</p>
+            <div id="planner-task-list" class="planner-task-list"></div>
+            <div class="planner-legend"><span class="legend-dot"></span> Las tareas conservan su color y duración.</div>
+          </aside>
+          <div class="planner-calendar-panel">
+            <div class="planner-calendar-top">
+              <div><span class="eyebrow">CALENDARIO</span>
+                <h3>Vista semanal</h3>
+              </div>
+              <span class="planner-timezone">HORARIO LOCAL · ARRASTRA PARA MOVER</span>
+            </div>
+            <div id="weekly-calendar"></div>
+            <p class="planner-hint planner-calendar-hint">Para mover una tarea dentro de la semana, arrástrala a otro
+              día. Para enviarla a otra semana, haz clic en ella e indica la nueva fecha (AAAA-MM-DD).</p>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
   <!-- MODAL DE PROGRAMACIÓN -->
@@ -154,25 +161,25 @@
     <article class="task-card" data-task-id="">
       <h3 class="task-title"></h3>
       <p class="task-desc"></p>
-    
-      <div class="task-color-control">      
+
+      <div class="task-color-control">
         <input type="text" class="task-color-input" value="#4f46e5" data-coloris aria-label="Elegir color">
-      
+
         <input type="text" class="task-color-name" placeholder="Etiqueta (opcional)" maxlength="25"
           aria-label="Nombre del color">
       </div>
-    
+
       <div class="schedule-info"></div>
-    
+
       <div class="actions">
         <button type="button" class="btn-schedule">🕒 Programar</button>
-    
+
         <select class="task-status-select">
           <option value="todo">Per fer</option>
           <option value="in-progress">En procés</option>
           <option value="done">Completat</option>
         </select>
-    
+
         <button class="btn-up">▲</button>
         <button class="btn-down">▼</button>
         <button class="btn-delete">Eliminar</button>
